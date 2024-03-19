@@ -6,15 +6,6 @@ import (
 
 // Experimental.
 type CrossRegionParameterProps struct {
-	// Information about the SSM Parameter that you want to add.
-	//
-	// Required by this construct (AWS considers it as optional).
-	//
-	// Example:
-	//   'Some message for the Swedes'
-	//
-	// Experimental.
-	Description *string `field:"required" json:"description" yaml:"description"`
 	// SSM Parameter name.
 	//
 	// Example:
@@ -54,6 +45,15 @@ type CrossRegionParameterProps struct {
 	//
 	// Experimental.
 	AllowedPattern *string `field:"optional" json:"allowedPattern" yaml:"allowedPattern"`
+	// Information about the SSM Parameter that you want to add.
+	//
+	// Required by this construct (AWS considers it as optional).
+	//
+	// Example:
+	//   'Some message for the Swedes'
+	//
+	// Experimental.
+	Description *string `field:"optional" json:"description" yaml:"description"`
 	// The AWS Key Management Service (AWS KMS) ID that you want to use to encrypt a parameter.
 	//
 	// Either the default AWS KMS key automatically assigned to your AWS account or a custom key. Required for parameters that use the SecureString data type.
@@ -90,14 +90,14 @@ type CrossRegionParameterProps struct {
 	//
 	// Default: ParameterType.STRING
 	//
-	// Experimental.
+	// Deprecated: use parameterDataType.
 	ParameterType awsssm.ParameterType `field:"optional" json:"parameterType" yaml:"parameterType"`
 	// One or more policies to apply to a SSM Parameter.
 	// See: https://docs.aws.amazon.com/systems-manager/latest/userguide/parameter-store-policies.html
 	//
 	// Experimental.
 	Policies *string `field:"optional" json:"policies" yaml:"policies"`
-	// Tags to add into the SSM Paramater that you want to add.
+	// Tags to add into the SSM Parameter that you want to add.
 	//
 	// Example:
 	//   [
