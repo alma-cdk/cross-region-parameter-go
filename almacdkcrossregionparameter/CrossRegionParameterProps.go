@@ -1,4 +1,3 @@
-// Store AWS SSM Parameter Store Parameters into another AWS Region with AWS CDK
 package almacdkcrossregionparameter
 
 import (
@@ -80,12 +79,16 @@ type CrossRegionParameterProps struct {
 	// Example:
 	//   ParameterTier.INTELLIGENT_TIERING
 	//
+	// Default: ParameterTier.STANDARD
+	//
 	// Experimental.
 	ParameterTier awsssm.ParameterTier `field:"optional" json:"parameterTier" yaml:"parameterTier"`
 	// The type of SSM Parameter that you want to add.
 	//
 	// Example:
 	//   ParameterType.STRING_LIST
+	//
+	// Default: ParameterType.STRING
 	//
 	// Experimental.
 	ParameterType awsssm.ParameterType `field:"optional" json:"parameterType" yaml:"parameterType"`

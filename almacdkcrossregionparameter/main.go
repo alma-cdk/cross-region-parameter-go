@@ -1,3 +1,4 @@
+// Store AWS SSM Parameter Store Parameters into another AWS Region with AWS CDK
 package almacdkcrossregionparameter
 
 import (
